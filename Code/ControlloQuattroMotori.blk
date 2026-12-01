@@ -1,0 +1,265 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="var_dpadPower">DPad_POWER</variable>
+    <variable id="var_flPower">flPower</variable>
+    <variable id="var_frPower">frPower</variable>
+    <variable id="var_blPower">blPower</variable>
+    <variable id="var_brPower">brPower</variable>
+  </variables>
+  <block type="procedures_defnoreturn" id="runOpMode" deletable="false" x="25" y="25">
+    <field name="NAME">runOpMode</field>
+    <comment pinned="false" h="80" w="160">ControlloQuattroMotori - Test</comment>
+    <statement name="STACK">
+      <block type="variables_set" id="set_dpad_const">
+        <field name="VAR" id="var_dpadPower">DPad_POWER</field>
+        <value name="VALUE"><shadow type="math_number" id="num_07"><field name="NUM">0.7</field></shadow></value>
+        <next>
+          <block type="dcMotor_setProperty_Direction" id="dir_fl">
+            <field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+            <field name="PROP">Direction</field>
+            <value name="VALUE"><shadow type="dcMotor_typedEnum_direction" id="d1"><field name="DIRECTION">REVERSE</field></shadow></value>
+            <next>
+              <block type="dcMotor_setProperty_Direction" id="dir_bl">
+                <field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+                <field name="PROP">Direction</field>
+                <value name="VALUE"><shadow type="dcMotor_typedEnum_direction" id="d2"><field name="DIRECTION">REVERSE</field></shadow></value>
+                <next>
+                  <block type="dcMotor_setProperty_Direction" id="dir_fr">
+                    <field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+                    <field name="PROP">Direction</field>
+                    <value name="VALUE"><shadow type="dcMotor_typedEnum_direction" id="d3"><field name="DIRECTION">FORWARD</field></shadow></value>
+                    <next>
+                      <block type="dcMotor_setProperty_Direction" id="dir_br">
+                        <field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+                        <field name="PROP">Direction</field>
+                        <value name="VALUE"><shadow type="dcMotor_typedEnum_direction" id="d4"><field name="DIRECTION">FORWARD</field></shadow></value>
+                        <next>
+                          <block type="dcMotor_setProperty_ZeroPowerBehavior" id="zpb_fl">
+                            <field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+                            <field name="PROP">ZeroPowerBehavior</field>
+                            <value name="VALUE"><shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="z1"><field name="ZERO_POWER_BEHAVIOR">BRAKE</field></shadow></value>
+                            <next>
+                              <block type="dcMotor_setProperty_ZeroPowerBehavior" id="zpb_fr">
+                                <field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+                                <field name="PROP">ZeroPowerBehavior</field>
+                                <value name="VALUE"><shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="z2"><field name="ZERO_POWER_BEHAVIOR">BRAKE</field></shadow></value>
+                                <next>
+                                  <block type="dcMotor_setProperty_ZeroPowerBehavior" id="zpb_br">
+                                    <field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+                                    <field name="PROP">ZeroPowerBehavior</field>
+                                    <value name="VALUE"><shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="z3"><field name="ZERO_POWER_BEHAVIOR">BRAKE</field></shadow></value>
+                                    <next>
+                                      <block type="dcMotor_setProperty_ZeroPowerBehavior" id="zpb_bl">
+                                        <field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+                                        <field name="PROP">ZeroPowerBehavior</field>
+                                        <value name="VALUE"><shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="z4"><field name="ZERO_POWER_BEHAVIOR">BRAKE</field></shadow></value>
+                                        <next>
+                                          <block type="telemetry_addTextData_All" id="tel_init">
+                                            <value name="KEY"><shadow type="text" id="tk1"><field name="TEXT">Stato</field></shadow></value>
+                                            <value name="TEXT"><shadow type="text" id="tv1"><field name="TEXT">Pronto. Premi Start+A sul gamepad1.</field></shadow></value>
+                                            <next>
+                                              <block type="telemetry_update" id="tel_upd1">
+                                                <next>
+                                                  <block type="linearOpMode_waitForStart" id="wfs">
+                                                    <next>
+                                                      <block type="controls_whileUntil" id="loop">
+                                                        <field name="MODE">WHILE</field>
+                                                        <value name="BOOL"><block type="linearOpMode_opModeIsActive" id="active" /></value>
+                                                        <statement name="DO">
+                                                          <block type="variables_set" id="set_fl">
+                                                            <field name="VAR" id="var_flPower">flPower</field>
+                                                            <value name="VALUE">
+                                                              <block type="math_single" id="neg_ly">
+                                                                <field name="OP">NEG</field>
+                                                                <value name="NUM"><block type="gamepad_getProperty_Number" id="gply"><field name="IDENTIFIER">gamepad1</field><field name="PROP">LeftStickY</field></block></value>
+                                                              </block>
+                                                            </value>
+                                                            <next>
+                                                              <block type="variables_set" id="set_fr">
+                                                                <field name="VAR" id="var_frPower">frPower</field>
+                                                                <value name="VALUE">
+                                                                  <block type="math_single" id="neg_ry">
+                                                                    <field name="OP">NEG</field>
+                                                                    <value name="NUM"><block type="gamepad_getProperty_Number" id="gpry"><field name="IDENTIFIER">gamepad1</field><field name="PROP">RightStickY</field></block></value>
+                                                                  </block>
+                                                                </value>
+                                                                <next>
+                                                                  <block type="variables_set" id="set_bl_0">
+                                                                    <field name="VAR" id="var_blPower">blPower</field>
+                                                                    <value name="VALUE"><shadow type="math_number" id="n0_bl"><field name="NUM">0</field></shadow></value>
+                                                                    <next>
+                                                                      <block type="controls_if" id="if_dpad_ud">
+                                                                        <mutation elseif="1" />
+                                                                        <value name="IF0"><block type="gamepad_getProperty_Boolean" id="gp_du"><field name="IDENTIFIER">gamepad1</field><field name="PROP">DpadUp</field></block></value>
+                                                                        <statement name="DO0">
+                                                                          <block type="variables_set" id="set_bl_up">
+                                                                            <field name="VAR" id="var_blPower">blPower</field>
+                                                                            <value name="VALUE"><block type="variables_get" id="get_dp1"><field name="VAR" id="var_dpadPower">DPad_POWER</field></block></value>
+                                                                          </block>
+                                                                        </statement>
+                                                                        <value name="IF1"><block type="gamepad_getProperty_Boolean" id="gp_dd"><field name="IDENTIFIER">gamepad1</field><field name="PROP">DpadDown</field></block></value>
+                                                                        <statement name="DO1">
+                                                                          <block type="variables_set" id="set_bl_dn">
+                                                                            <field name="VAR" id="var_blPower">blPower</field>
+                                                                            <value name="VALUE">
+                                                                              <block type="math_single" id="neg_dp1">
+                                                                                <field name="OP">NEG</field>
+                                                                                <value name="NUM"><block type="variables_get" id="get_dp2"><field name="VAR" id="var_dpadPower">DPad_POWER</field></block></value>
+                                                                              </block>
+                                                                            </value>
+                                                                          </block>
+                                                                        </statement>
+                                                                        <next>
+                                                                          <block type="variables_set" id="set_br_0">
+                                                                            <field name="VAR" id="var_brPower">brPower</field>
+                                                                            <value name="VALUE"><shadow type="math_number" id="n0_br"><field name="NUM">0</field></shadow></value>
+                                                                            <next>
+                                                                              <block type="controls_if" id="if_dpad_rl">
+                                                                                <mutation elseif="1" />
+                                                                                <value name="IF0"><block type="gamepad_getProperty_Boolean" id="gp_dr"><field name="IDENTIFIER">gamepad1</field><field name="PROP">DpadRight</field></block></value>
+                                                                                <statement name="DO0">
+                                                                                  <block type="variables_set" id="set_br_rt">
+                                                                                    <field name="VAR" id="var_brPower">brPower</field>
+                                                                                    <value name="VALUE"><block type="variables_get" id="get_dp3"><field name="VAR" id="var_dpadPower">DPad_POWER</field></block></value>
+                                                                                  </block>
+                                                                                </statement>
+                                                                                <value name="IF1"><block type="gamepad_getProperty_Boolean" id="gp_dl"><field name="IDENTIFIER">gamepad1</field><field name="PROP">DpadLeft</field></block></value>
+                                                                                <statement name="DO1">
+                                                                                  <block type="variables_set" id="set_br_lt">
+                                                                                    <field name="VAR" id="var_brPower">brPower</field>
+                                                                                    <value name="VALUE">
+                                                                                      <block type="math_single" id="neg_dp2">
+                                                                                        <field name="OP">NEG</field>
+                                                                                        <value name="NUM"><block type="variables_get" id="get_dp4"><field name="VAR" id="var_dpadPower">DPad_POWER</field></block></value>
+                                                                                      </block>
+                                                                                    </value>
+                                                                                  </block>
+                                                                                </statement>
+                                                                                <next>
+                                                                                  <block type="dcMotor_setProperty_Number" id="pwr_fl">
+                                                                                    <field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+                                                                                    <field name="PROP">Power</field>
+                                                                                    <value name="VALUE"><block type="variables_get" id="gfl1"><field name="VAR" id="var_flPower">flPower</field></block></value>
+                                                                                    <next>
+                                                                                      <block type="dcMotor_setProperty_Number" id="pwr_fr">
+                                                                                        <field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+                                                                                        <field name="PROP">Power</field>
+                                                                                        <value name="VALUE"><block type="variables_get" id="gfr1"><field name="VAR" id="var_frPower">frPower</field></block></value>
+                                                                                        <next>
+                                                                                          <block type="dcMotor_setProperty_Number" id="pwr_bl">
+                                                                                            <field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+                                                                                            <field name="PROP">Power</field>
+                                                                                            <value name="VALUE"><block type="variables_get" id="gbl1"><field name="VAR" id="var_blPower">blPower</field></block></value>
+                                                                                            <next>
+                                                                                              <block type="dcMotor_setProperty_Number" id="pwr_br">
+                                                                                                <field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+                                                                                                <field name="PROP">Power</field>
+                                                                                                <value name="VALUE"><block type="variables_get" id="gbr1"><field name="VAR" id="var_brPower">brPower</field></block></value>
+                                                                                                <next>
+                                                                                                  <block type="telemetry_addNumericData_Number" id="t_fl">
+                                                                                                    <value name="KEY"><shadow type="text" id="kt1"><field name="TEXT">FL (Stick L)</field></shadow></value>
+                                                                                                    <value name="NUMBER"><block type="variables_get" id="gfl2"><field name="VAR" id="var_flPower">flPower</field></block></value>
+                                                                                                    <next>
+                                                                                                      <block type="telemetry_addNumericData_Number" id="t_fr">
+                                                                                                        <value name="KEY"><shadow type="text" id="kt2"><field name="TEXT">FR (Stick R)</field></shadow></value>
+                                                                                                        <value name="NUMBER"><block type="variables_get" id="gfr2"><field name="VAR" id="var_frPower">frPower</field></block></value>
+                                                                                                        <next>
+                                                                                                          <block type="telemetry_addNumericData_Number" id="t_bl">
+                                                                                                            <value name="KEY"><shadow type="text" id="kt3"><field name="TEXT">BL (DPad U/D)</field></shadow></value>
+                                                                                                            <value name="NUMBER"><block type="variables_get" id="gbl2"><field name="VAR" id="var_blPower">blPower</field></block></value>
+                                                                                                            <next>
+                                                                                                              <block type="telemetry_addNumericData_Number" id="t_br">
+                                                                                                                <value name="KEY"><shadow type="text" id="kt4"><field name="TEXT">BR (DPad R/L)</field></shadow></value>
+                                                                                                                <value name="NUMBER"><block type="variables_get" id="gbr2"><field name="VAR" id="var_brPower">brPower</field></block></value>
+                                                                                                                <next>
+                                                                                                                  <block type="telemetry_update" id="t_upd2" />
+                                                                                                                </next>
+                                                                                                              </block>
+                                                                                                            </next>
+                                                                                                          </block>
+                                                                                                        </next>
+                                                                                                      </block>
+                                                                                                    </next>
+                                                                                                  </block>
+                                                                                                </next>
+                                                                                              </block>
+                                                                                            </next>
+                                                                                          </block>
+                                                                                        </next>
+                                                                                      </block>
+                                                                                    </next>
+                                                                                  </block>
+                                                                                </next>
+                                                                              </block>
+                                                                            </next>
+                                                                          </block>
+                                                                        </next>
+                                                                      </block>
+                                                                    </next>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </statement>
+                                                        <next>
+                                                          <block type="dcMotor_setProperty_Number" id="s_fl">
+                                                            <field name="IDENTIFIER">frontLeftMotorAsDcMotor</field>
+                                                            <field name="PROP">Power</field>
+                                                            <value name="VALUE"><shadow type="math_number" id="sz1"><field name="NUM">0</field></shadow></value>
+                                                            <next>
+                                                              <block type="dcMotor_setProperty_Number" id="s_fr">
+                                                                <field name="IDENTIFIER">frontRightMotorAsDcMotor</field>
+                                                                <field name="PROP">Power</field>
+                                                                <value name="VALUE"><shadow type="math_number" id="sz2"><field name="NUM">0</field></shadow></value>
+                                                                <next>
+                                                                  <block type="dcMotor_setProperty_Number" id="s_bl">
+                                                                    <field name="IDENTIFIER">backLeftMotorAsDcMotor</field>
+                                                                    <field name="PROP">Power</field>
+                                                                    <value name="VALUE"><shadow type="math_number" id="sz3"><field name="NUM">0</field></shadow></value>
+                                                                    <next>
+                                                                      <block type="dcMotor_setProperty_Number" id="s_br">
+                                                                        <field name="IDENTIFIER">backRightMotorAsDcMotor</field>
+                                                                        <field name="PROP">Power</field>
+                                                                        <value name="VALUE"><shadow type="math_number" id="sz4"><field name="NUM">0</field></shadow></value>
+                                                                      </block>
+                                                                    </next>
+                                                                  </block>
+                                                                </next>
+                                                              </block>
+                                                            </next>
+                                                          </block>
+                                                        </next>
+                                                      </block>
+                                                    </next>
+                                                  </block>
+                                                </next>
+                                              </block>
+                                            </next>
+                                          </block>
+                                        </next>
+                                      </block>
+                                    </next>
+                                  </block>
+                                </next>
+                              </block>
+                            </next>
+                          </block>
+                        </next>
+                      </block>
+                    </next>
+                  </block>
+                </next>
+              </block>
+            </next>
+          </block>
+        </next>
+      </block>
+    </statement>
+  </block>
+</xml>
+<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
+<Extra>
+  <OpModeMeta flavor="TELEOP" group="Test" autoTransition="" />
+  <Enabled value="true" />
+</Extra>
