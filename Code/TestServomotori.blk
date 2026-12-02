@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <OpModeMeta flavor="TELEOP" group="Test"/>
+  <Enabled value="true"/>
+  <block type="procedures_defnoreturn" x="30" y="30">
+    <field name="NAME">runOpMode</field>
+    <block type="comment" x="30" y="170">
+      <field name="TEXT">TEST SERVOMOTORI - CONFIGURAZIONE HARDWARE:
+Configura due dispositivi di tipo Servo:
+Servo 0 -&gt; servo1
+Servo 1 -&gt; servo2
+Questo programma e' per servo posizionali, NON CRServo.</field>
+      <field name="INLINE">false</field>
+      <field name="WIDTH">240</field>
+    </block>
+    <block type="comment" x="30" y="300">
+      <field name="TEXT">INIZIALIZZAZIONE (prima di Wait For Start):
+Set Position servo1 = 0.5
+Set Position servo2 = 0.5
+Poi inserisci il blocco Wait For Start.</field>
+      <field name="INLINE">false</field>
+      <field name="WIDTH">240</field>
+    </block>
+    <block type="comment" x="30" y="450">
+      <field name="TEXT">CICLO: While OpMode Is Active
+posizione1 = 0.5 - (gamepad1.LeftStickY / 2.0)
+posizione2 = 0.5 - (gamepad1.RightStickY / 2.0)
+Set Position servo1 = posizione1
+Set Position servo2 = posizione2
+Telemetry Add Data: Servo 1, posizione1
+Telemetry Add Data: Servo 2, posizione2
+Telemetry Update
+
+Le formule producono valori da 0.0 a 1.0.</field>
+      <field name="INLINE">false</field>
+      <field name="WIDTH">240</field>
+    </block>
+    <block type="comment" x="30" y="700">
+      <field name="TEXT">NOTA: questo file e' uno schema commentato importabile come base. I blocchi FTC specifici per Gamepad e Servo devono essere inseriti nell'editor dopo aver configurato i dispositivi nell'Hardware.</field>
+      <field name="INLINE">false</field>
+      <field name="WIDTH">240</field>
+    </block>
+  </block>
+</xml>
